@@ -3182,7 +3182,7 @@ function openMonster(kind, k) {
   if (kind === 'e') { const n = document.createElement('div'); n.className = 'mc-note'; n.textContent = T('zNote'); c.appendChild(n); }
   showViewer(c);
 }
-if (cardViewEl && cardViewEl.addEventListener) cardViewEl.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); closeCard(); });
+if (cardViewEl && cardViewEl.addEventListener) cardViewEl.addEventListener('click', e => { e.stopPropagation(); closeCard(); });   // とじるのも click で(下のマスが続けて開かないように)
 function renderZukan(box) {
   const add = (tag, cls, text, parent = box) => { const d = document.createElement(tag); if (cls) d.className = cls; if (text != null) d.textContent = text; parent.appendChild(d); return d; };
   const open = Math.min(CARD_N, zukan.allClears || 0);
@@ -3192,7 +3192,7 @@ function renderZukan(box) {
   for (let i = 0; i < CARD_N; i++) {
     if (i < open) {
       const c = lunaCard(i, false); cards.appendChild(c);
-      c.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); openCard(i); });
+      c.addEventListener('click', e => { e.stopPropagation(); openCard(i); });   // click: スクロールしたときは開かない(指が触れた瞬間ではなく、タップしたときだけ)
     } else add('div', 'lcard locked', T('zLocked').replace('{n}', i + 1), cards);
   }
   }
@@ -3203,7 +3203,7 @@ function renderZukan(box) {
     const g = add('div', 'zk-grid');
     for (const k of keys) {
       const cell = add('div', 'zk-cell', null, g), img = add('img', '', null, cell);
-      cell.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); openMonster(kind, k); });
+      cell.addEventListener('click', e => { e.stopPropagation(); openMonster(kind, k); });   // click: スマホでスクロールしたときは開かない
       img.alt = ''; img.src = (kind === 'm' ? monsterImgs[k] : enemyImgs[k]).src;
       if (kind === 'm') {   // 召喚獣: 名前と2つの属性(同じ属性2つは1つだけ)
         const nm = MON_NAME[k] || [k];
