@@ -3582,7 +3582,7 @@ function gHoldStart() {   // 画面の下端を押し続けると、1マスず�
   act('soft');
   g.rep = setInterval(() => act('soft'), HOLD_REPEAT_MS);
 }
-const gestureOk = e => touchMode && gMode === 'flick' && !(e.target && e.target.closest && e.target.closest('#pad button, .item, #field, #menu, #title'));
+const gestureOk = e => touchMode && gMode === 'flick' && !(e.target && e.target.closest && e.target.closest('#pad button, .item, #field, #menu, #title, #appsDlg, #cardView, #menuBtn'));   // ダイアログや拡大表示の上では、フリック操作にせずふつうのタップにする
 document.addEventListener('touchstart', e => {
   if (!gestureOk(e)) return;
   e.preventDefault();
