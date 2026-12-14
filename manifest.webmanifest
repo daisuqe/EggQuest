@@ -1,0 +1,12 @@
+{
+  "name": "EGG QUEST",
+  "short_name": "EGG QUEST",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "icons": [
+    { "src": "icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
