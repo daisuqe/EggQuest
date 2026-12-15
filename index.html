@@ -331,9 +331,7 @@
   // 開発中は、古い game.js がブラウザに残らないよう、毎回読み直す
   document.write('<script src="lang.js?t=' + Date.now() + '"><\/script>');
   document.write('<script src="game.js?t=' + Date.now() + '"><\/script>');
-  // オフラインでも起動できるように、サービスワーカーを登録する(http / https のときだけ。ファイルを直接開いたときはしない)
-  if ((location.protocol === 'http:' || location.protocol === 'https:') && 'serviceWorker' in navigator)
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  // オフライン用のサービスワーカーは、せっていの「オフラインでも遊べる」がオンのときだけ game.js が登録する
 </script>
 </body>
 </html>

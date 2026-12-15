@@ -89,6 +89,7 @@ const STR = {
   off:        ['オフ', 'OFF', '关', '끔'],
   controls:   ['そうさ: ', 'CONTROLS: ', '操作: ', '조작: '],
   autoPot:    ['自動ポーション: ', 'AUTO POTION: ', '自动药水: ', '자동 물약: '],
+  offline:    ['オフラインでも遊べる: ', 'PLAY OFFLINE: ', '离线游玩: ', '오프라인 플레이: '],
   flick:      ['フリック', 'FLICK', '滑动', '플릭'],
   buttons:    ['ボタン', 'BUTTONS', '按钮', '버튼'],
   language:   ['Language: ', 'Language: ', 'Language: ', 'Language: '],

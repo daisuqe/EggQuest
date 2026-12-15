@@ -1986,6 +1986,21 @@ function usePotion() {
 }
 // 自動ポーション(設定。はじめはオン): 体力が赤(25%以下)になったら、ポーションがあれば自動で使う
 let autoPotion = (() => { try { return localStorage.getItem('eq_autopot') !== '0'; } catch (e) { return true; } })();
+// オフラインでも遊べる(サービスワーカー): はじめはオフ。オンのときだけ登録し、オフにしたら登録と保存したファイルを消す。
+// http / https で開いたときだけ使える(ファイルを直接開いたときは、せっていにも出さない)
+const offlineOk = typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && typeof navigator !== 'undefined' && 'serviceWorker' in navigator;
+let offlineOn = offlineOk && (() => { try { return localStorage.getItem('eq_offline') === '1'; } catch (e) { return false; } })();
+function offlineApply() {
+  if (!offlineOk) return;
+  if (offlineOn) { navigator.serviceWorker.register('sw.js').catch(() => {}); return; }
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => {
+    const sw = r.active || r.waiting || r.installing;
+    if (sw && /\/sw\.js$/.test(new URL(sw.scriptURL).pathname) && r.scope === new URL('./', location.href).href) r.unregister();
+  })).catch(() => {});
+  if (typeof caches !== 'undefined') caches.keys().then(ks => ks.filter(k => k.startsWith('eggquest-')).forEach(k => caches.delete(k))).catch(() => {});
+}
+function toggleOffline() { offlineOn = !offlineOn; try { localStorage.setItem('eq_offline', offlineOn ? '1' : '0'); } catch (e) {} offlineApply(); }
+if (offlineOk) { if (document.readyState === 'complete') offlineApply(); else addEventListener('load', offlineApply); }
 function toggleAutoPotion() { autoPotion = !autoPotion; try { localStorage.setItem('eq_autopot', autoPotion ? '1' : '0'); } catch (e) {} }
 function autoPotionCheck() { if (autoPotion && heroDanger() && !itemsBlocked() && potionNeed() > 0) usePotion(); }
 function fireMoon() {
@@ -3053,7 +3068,8 @@ function menuItems() {   // [ラベル, 動き]
   if (menuMode === 'help' || menuMode === 'zukan') return [[T('close'), menuBack]];
   if (menuMode === 'submit') return rank.sent ? [[T('close'), closeMenu]] : [[T('regBtn'), sendScore], [T('close'), closeMenu]];
   if (menuMode === 'ranking') return [[T(rank.mode === 'hard' ? 'rankShowNormal' : 'rankShowHard'), toggleRankMode], [T('close'), closeMenu]];
-  if (menuMode === 'settings') return [...settingItems(), [T('close'), closeMenu]];   // とじる(つづける)は、いちばん下
+  if (menuMode === 'settings') return [...settingItems(), ...(offlineOk ? [[T('offline') + T(offlineOn ? 'on' : 'off'), () => { toggleOffline(); renderMenu(); }]] : []),
+                                       [T('close'), closeMenu]];   // とじる(つづける)は、いちばん下
   return [[T('restart'), askRestart], ...settingItems(), [T('howto'), openGameHelp], [T('toTitle'), askToTitle],
           [T(over ? 'close' : 'resume'), closeMenu]];
 }
